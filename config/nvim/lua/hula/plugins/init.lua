@@ -131,6 +131,14 @@ use {
     end
 }
 use {
+    'aspeddro/gitui.nvim',
+    config = function()
+        require("gitui").setup()
+        vim.api.nvim_set_keymap("n", "<space>gg", "<Cmd>lua require'gitui'.open()<CR>",
+            { noremap = true, silent = true })
+    end
+}
+use {
     'williamboman/mason.nvim',
     config = function() require("mason").setup() end
 }
