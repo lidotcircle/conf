@@ -377,6 +377,13 @@ if major == 0 and minor <= 10 then
     }
 end
 
+use {
+    'MeanderingProgrammer/render-markdown.nvim',
+    config = function()
+        require('render-markdown').setup({})
+    end
+}
+
 use 'nvim-lua/lsp-status.nvim'
 use {
     'nvim-telescope/telescope.nvim',
