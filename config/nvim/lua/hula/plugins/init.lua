@@ -18,6 +18,36 @@ end
 
 use 'nvim-lua/popup.nvim'
 use 'nvim-lua/plenary.nvim'
+use {
+    'edluffy/hologram.nvim',
+    config = function()
+        require('hologram').setup({ auto_display = true })
+    end
+}
+use {
+    'milanglacier/minuet-ai.nvim',
+    config = function()
+        require('minuet').setup {
+			virtualtext = {
+				auto_trigger_ft = {},
+				keymap = {
+					-- accept whole completion
+					accept = '<A-A>',
+					-- accept one line
+					accept_line = '<A-a>',
+					-- accept n lines (prompts for number)
+					-- e.g. "A-z 2 CR" will accept 2 lines
+					accept_n_lines = '<A-z>',
+					-- Cycle to prev completion item, or manually invoke completion
+					prev = '<A-[>',
+					-- Cycle to next completion item, or manually invoke completion
+					next = '<A-]>',
+					dismiss = '<A-e>',
+				},
+			}
+        }
+    end
+}
 use { "nvimdev/dashboard-nvim", config = function() require("dashboard").setup() end }
 use { "echasnovski/mini.icons" }
 use { 'folke/which-key.nvim', config = function() require("which-key").setup() end }
@@ -357,7 +387,7 @@ if major == 0 and minor <= 10 then
         'nvim-treesitter/nvim-treesitter',
         config = function()
             require 'nvim-treesitter.configs'.setup {
-                ensure_installed = { "c", "cpp", "python", "lua", "vim", "cmake" },
+                ensure_installed = { "c", "cpp", "python", "lua", "vim", "cmake", "markdown", "markdown_inline" },
                 sync_install = false,
                 auto_install = true,
                 ignore_install = {},
